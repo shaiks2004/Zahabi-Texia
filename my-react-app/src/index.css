@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FAF6EE;
+    color: #2C1810;
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  ::selection {
+    background-color: rgba(201, 168, 76, 0.3);
+    color: #2C1810;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAF6EE;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C9A84C;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+
+  .heading-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    @apply font-light leading-tight tracking-wide;
+  }
+
+  .gold-line {
+    @apply block h-px bg-gradient-to-r from-transparent via-gold to-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-3 px-8 py-4 bg-bark text-cream font-body font-medium tracking-widest text-xs uppercase overflow-hidden transition-all duration-500;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gold opacity-0 transition-opacity duration-500;
+  }
+
+  .btn-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary:hover {
+    @apply text-bark shadow-gold-lg;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center gap-3 px-8 py-4 border border-gold text-gold font-body font-medium tracking-widest text-xs uppercase overflow-hidden transition-all duration-500;
+  }
+
+  .btn-outline::before {
+    content: '';
+    @apply absolute inset-0 bg-gold opacity-0 transition-opacity duration-500;
+  }
+
+  .btn-outline:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-outline:hover {
+    @apply text-bark;
+  }
+
+  .texture-weave {
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.07'%3E%3Crect x='0' y='0' width='12' height='12'/%3E%3Crect x='12' y='12' width='12' height='12'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .texture-diamond {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='none' stroke='%23C9A84C' stroke-opacity='0.08' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2 shadow-gold-lg;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #C9A84C 0%, #E2C47A 50%, #A8893D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient-gold {
+    border-image: linear-gradient(135deg, #C9A84C, #E2C47A, #C9A84C) 1;
+  }
+
+  .bg-linen-texture {
+    background-color: #FAF6EE;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Crect x='0' y='0' width='12' height='12'/%3E%3Crect x='12' y='12' width='12' height='12'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* Custom Gold Separator */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C9A84C, transparent);
+}
+
+/* Parallax helper */
+.parallax-slow {
+  will-change: transform;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Hero text shimmer effect */
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, #A8893D 0%, #E2C47A 30%, #C9A84C 50%, #E2C47A 70%, #A8893D 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldShimmer 4s linear infinite;
+}
